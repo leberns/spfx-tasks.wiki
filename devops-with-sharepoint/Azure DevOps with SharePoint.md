@@ -80,9 +80,9 @@ The private key of the certificate encoded as a base 64 string is stored in a lo
 
 Because of the `.gitignore` none of the certificate files are saved into the Git repository. The deployment script has to receive this information from the Azure Key Vault.
 
-Further details about how to register PnP PowerShell under [Authentication](https://pnp.github.io/powershell/articles/authentication.html)
+Further details about how to register PnP PowerShell under [Authentication](https://pnp.github.io/powershell/articles/authentication.html).
 
-### Enabling site collection app catalog
+### Enabling the site collection app catalog
 
 Enable app calatog at the site where the project is released.
 
