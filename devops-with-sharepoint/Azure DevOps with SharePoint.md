@@ -4,7 +4,7 @@ It is demonstrated CI / CD with Azure DevOps for a SharePoint client project.
 
 ## Features
 
-* YAML gulp tasks are used in the build pipeline to prepare a SPFx solution
+* YAML gulp tasks are used in the build pipeline to prepare a SPFx solution for deployment
 * release pipeline executes PnP PowerShell and deploy to a SharePoint Online site
 * Azure Key Vault to store the certificates used by the PnP PowerShell to connect to SharePoint (no username and password are needed and no secrets are stored in the solution)
 
@@ -76,7 +76,7 @@ The `$app` variable of the script `Register-PnPApp.ps1` has information about th
 
 Make note of the client Id as available from `$app.'AzureAppId/ClientId'`.  The client Id is also the `PnPAzureDevOps` application Id available under `Enterprise applications` in Azure portal.
 
-The private key of the certificate encoded as base 64 is stored in a local file: `certificates\PnPAzureDevOps-Base64Encoded.txt`.
+The private key of the certificate encoded as a base 64 string is stored in a local file: `certificates\PnPAzureDevOps-Base64Encoded.txt`.
 
 Because of the `.gitignore` none of the certificate files are saved into the Git repository. The deployment script has to receive this information from the Azure Key Vault.
 
@@ -209,7 +209,7 @@ Under `Tasks` tab, `Deploy to Test` stage > add the Agent jobs:
 
 The client Id is passed as a **parameter** (`pnpAzureClientId`).
 
-The certificate as base 64 is passed as an **environment variable** (`pnpBase64CertificateSecret`).
+The private key of the certificate encoded as a base 64 string is passed as an **environment variable** (`pnpBase64CertificateSecret`).
 
 The variable `deployment` is used by the script to define the URL of the site collection where to release.
 
