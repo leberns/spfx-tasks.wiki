@@ -4,9 +4,9 @@ It is demonstrated CI / CD with Azure DevOps for a SharePoint client project.
 
 ## Features
 
-* YAML gulp tasks are used in the build pipeline to prepare a SPFx solution for deployment
-* release pipeline executes PnP PowerShell and deploy to a SharePoint Online site
-* Azure Key Vault to store the certificates used by the PnP PowerShell to connect to SharePoint (no username and password are needed and no secrets are stored in the solution)
+* **YAML tasks** are used in the build pipeline to prepare a SPFx solution for deployment
+* release pipeline executes **PnP PowerShell** and deploy to a SharePoint Online site
+* **Azure Key Vault** to store the certificates used by the PnP PowerShell to connect to SharePoint (no username and password are needed and no secrets are stored in the solution)
 
 The solution to be released is composed by:
 
@@ -172,20 +172,20 @@ The source alias is like `_leberns.spfx-tasks` (as per the `dropPath` variable a
 
 2. **Rename the stage** - rename the stage to `Deploy to Test`
 
-3. **Make the Release Variables available** - under `Variables` tab, `Variable groups` > click on `Link to variable group`:
+3. **Make the Release Variables available to the pipeline** - under `Variables` tab, `Variable groups` > click on `Link to variable group`:
 
 [[60-Release-pipeline-link-variables.png|Linking variables]]
 
-After linking the variables are available to the release pipeline.
-
 #### Release tasks
 
-Under `Tasks` tab, `Deploy to Test` stage > add the Agent jobs:
+Under `Tasks` tab, `Deploy to Test` stage > add the Agent jobs (see the steps below for details):
 
 * `Azure Key Vault` - this task makes key vault secrets available for the pipeline
 * `PowerShell` - to execute the deployment script
 
 [[65-Release-pipeline-tasks.png|Tasks overview]]
+
+Steps:
 
 1. **Azure Key Vault task configuration**
 
@@ -196,7 +196,7 @@ Under `Tasks` tab, `Deploy to Test` stage > add the Agent jobs:
 
 [[70-Release-pipeline-azure-key-vault-task.png|Azure Key Vault task configuration]]
 
-2. PowerShell task configuration
+2. **PowerShell task configuration**
 
 * `Display name: Deployment PowerShell Script`
 * select `File Path`
